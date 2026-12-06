@@ -9,9 +9,9 @@ import java.util.Set;
 
 import org.springframework.util.CollectionUtils;
 
-import com.bytehonor.sdk.framework.lang.getter.IntegerGetter;
-import com.bytehonor.sdk.framework.lang.getter.LongGetter;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.IntegerKit;
+import com.bytehonor.sdk.framework.lang.core.LongKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.repository.redis.dao.RedisLettuceDao;
 
 public class RedisCacheService {
@@ -64,6 +64,14 @@ public class RedisCacheService {
 
         redisLettuceDao.expireAt(key, timestamp);
     }
+    
+    public void expireMillis(String key, long millis) {
+        if (StringKit.isEmpty(key)) {
+            return;
+        }
+
+        redisLettuceDao.expire(key, millis);
+    }
 
     public long increment(String key) {
         if (StringKit.isEmpty(key)) {
@@ -105,7 +113,7 @@ public class RedisCacheService {
         }
 
         String val = redisLettuceDao.kvGet(key);
-        return IntegerGetter.optional(val, 0);
+        return IntegerKit.optional(val, 0);
     }
 
     public long getLong(String key) {
@@ -114,7 +122,7 @@ public class RedisCacheService {
         }
 
         String val = redisLettuceDao.kvGet(key);
-        return LongGetter.optional(val, 0L);
+        return LongKit.optional(val, 0L);
     }
 
     public void putLong(String key, Long val) {
@@ -162,7 +170,7 @@ public class RedisCacheService {
 
         Map<String, Integer> result = new HashMap<String, Integer>(raws.size() * 2);
         for (Entry<Object, Object> item : raws.entrySet()) {
-            result.put(String.valueOf(item.getKey()), IntegerGetter.optional(String.valueOf(item.getValue())));
+            result.put(String.valueOf(item.getKey()), IntegerKit.optional(String.valueOf(item.getValue())));
         }
         return result;
     }
@@ -172,7 +180,7 @@ public class RedisCacheService {
         if (raw == null) {
             return null;
         }
-        return IntegerGetter.optional(raw);
+        return IntegerKit.optional(raw);
     }
 
     public void hashIntPut(String key, String field, Integer val) {
@@ -188,7 +196,7 @@ public class RedisCacheService {
         if (raw == null) {
             return null;
         }
-        return LongGetter.optional(raw);
+        return LongKit.optional(raw);
     }
 
     public void hashLongPut(String key, String field, Long val) {
@@ -344,7 +352,7 @@ public class RedisCacheService {
         }
         Set<Long> result = new HashSet<Long>(raws.size() * 2);
         for (Serializable raw : raws) {
-            result.add(LongGetter.optional(raw.toString(), 0L));
+            result.add(LongKit.optional(raw.toString(), 0L));
         }
         return result;
     }
