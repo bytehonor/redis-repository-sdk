@@ -7,8 +7,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.IntegerKit;
 import com.bytehonor.sdk.framework.lang.core.LongKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
@@ -270,7 +269,7 @@ public class RedisCacheService {
     }
 
     public void setAdds(String key, Set<String> values) {
-        if (StringKit.isEmpty(key) || CollectionUtils.isEmpty(values)) {
+        if (StringKit.isEmpty(key) || CollectionKit.isEmpty(values)) {
             return;
         }
 
@@ -299,7 +298,7 @@ public class RedisCacheService {
             return new HashSet<String>();
         }
         Set<Serializable> raws = redisLettuceDao.setMemebers(key);
-        if (CollectionUtils.isEmpty(raws)) {
+        if (CollectionKit.isEmpty(raws)) {
             return new HashSet<String>();
         }
         Set<String> result = new HashSet<String>(raws.size() * 2);
@@ -318,7 +317,7 @@ public class RedisCacheService {
     }
 
     public void setLongAdds(String key, Set<Long> values) {
-        if (StringKit.isEmpty(key) || CollectionUtils.isEmpty(values)) {
+        if (StringKit.isEmpty(key) || CollectionKit.isEmpty(values)) {
             return;
         }
 
@@ -347,7 +346,7 @@ public class RedisCacheService {
             return new HashSet<Long>();
         }
         Set<Serializable> raws = redisLettuceDao.setMemebers(key);
-        if (CollectionUtils.isEmpty(raws)) {
+        if (CollectionKit.isEmpty(raws)) {
             return new HashSet<Long>();
         }
         Set<Long> result = new HashSet<Long>(raws.size() * 2);
